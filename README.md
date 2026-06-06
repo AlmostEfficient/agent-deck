@@ -25,7 +25,17 @@ uv venv && uv pip install -e .
 .venv/bin/python deckd.py --foreground
 ```
 
-give `helpers/deck-type` Accessibility permission in System Settings → Privacy & Security → Accessibility. it's codesigned with a stable identifier so the grant survives rebuilds.
+## permission (one switch, once)
+
+typing keystrokes needs Accessibility. trigger the prompt:
+
+```bash
+./helpers/deck-type --request
+```
+
+flip `deck-type` ON in the panel that opens. it's codesigned with a stable identifier, so the grant survives rebuilds.
+
+note: run from a terminal, `deck-type` looks "already trusted" — it borrows the terminal's permission. the grant that matters registers the first time the **daemon** runs it. if paste silently does nothing once it's running always-on, also toggle the daemon's python (`.venv/bin/python`) on in the same panel.
 
 ## always-on (launchagent)
 

@@ -28,6 +28,17 @@ func readInput() -> String? {
     return String(data: data, encoding: .utf8)
 }
 
+// `deck-type --request` triggers the macOS Accessibility prompt and registers this
+// binary in the Accessibility list, so the user only has to flip the toggle.
+if CommandLine.arguments.dropFirst().first == "--request" {
+    let opts = [kAXTrustedCheckOptionPrompt.takeUnretainedValue(): true] as CFDictionary
+    let trusted = AXIsProcessTrustedWithOptions(opts)
+    print(trusted
+        ? "deck-type: already trusted for Accessibility."
+        : "deck-type: requested Accessibility — toggle deck-type ON in the panel that opened.")
+    exit(trusted ? 0 : 0)
+}
+
 guard let text = readInput(), !text.isEmpty else {
     FileHandle.standardError.write("deck-type: no input text\n".data(using: .utf8)!)
     exit(2)
