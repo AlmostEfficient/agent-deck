@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-deck"
+version = "0.1.0"
+description = "Always-on Stream Deck daemon: live agent usage display + clipboard-free prompt insertion."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+  # Provides the `server` module (StreamDeckState USB driver). Published on PyPI,
+  # so agent-deck depends on it instead of vendoring it.
+  "streamdeck-mcp>=0.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.1.0",
+]
+
+[project.scripts]
+deckd = "deckd:main"
+
+[tool.setuptools]
+py-modules = ["deckd"]

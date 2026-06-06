@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+
+# Compiled Swift helper — regenerate with helpers/build-deck-type.sh
+helpers/deck-type
+
+# Logs / local state
+*.log
+.DS_Store
+
+# Local clone of the streamdeck-mcp dependency (installed from PyPI; not published here)
+streamdeck-mcp/
